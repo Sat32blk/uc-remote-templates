@@ -6,7 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for sharing! In the Page Editor use **Export…** with **"Include my device names" switched off**, then attach the `.rsc-template.json` file below (zip it if GitHub refuses the file type). Templates in this catalog are shared under **CC0**: anyone may use and change them.
+        Thanks for sharing! The easiest way: in Remote Self-Control's Page Editor use **Export… › Online**. It fills in this form for you; you only attach the file it downloaded.
+        The file is checked automatically (nothing personal: no device names, addresses, ids or keys), and it's added to the catalog once a maintainer approves it. Templates here are shared under **CC0**: anyone may use and change them.
   - type: input
     id: name
     attributes:
@@ -14,25 +15,38 @@ body:
       description: e.g. "Movie night with a receiver", "Apple TV remote page"
     validations:
       required: true
+  - type: input
+    id: type
+    attributes:
+      label: Kind
+      description: Entertainment activity, Device / special activity, or Smart Controls
   - type: textarea
     id: what
     attributes:
       label: What it's for
-      description: The devices it was made for (kinds and brands, no names or addresses), and anything special.
+      description: What it does and what it's good for.
     validations:
       required: true
-  - type: dropdown
+  - type: input
+    id: devices
+    attributes:
+      label: Made for
+      description: The kinds and brands of devices (e.g. Samsung TV, Denon receiver, Apple TV 4K), not your names or addresses.
+  - type: input
     id: model
     attributes:
       label: Made on
-      options: ["Remote 3", "Remote Two"]
-    validations:
-      required: true
+      description: Remote 3 or Remote Two
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. Tips, what to change after importing.
   - type: textarea
     id: file
     attributes:
       label: Template file
-      description: Drag the .rsc-template.json (or a .zip of it) here. A screenshot of its pages is welcome too.
+      description: Drag the .rsc-template.json (or a .zip of it) here.
     validations:
       required: true
   - type: checkboxes

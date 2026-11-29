@@ -13,6 +13,8 @@
     "streamer"
    ],
    "description": "Example entertainment activity: turns on a TV and a streamer, a light and a Night Smart Control (volume down). Two pages: Main and Apps.",
+   "made_for": "",
+   "notes": "",
    "made_with": "test",
    "from_model": "ucr3",
    "created": "2026-11-29",

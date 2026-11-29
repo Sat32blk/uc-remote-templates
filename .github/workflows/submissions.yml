@@ -1,0 +1,61 @@
+name: Shared templates
+
+# Templates shared through the "Share a template" issue form.
+# - opened / edited: the attached file is checked; the result is a comment and a label (checks passed / needs changes).
+# - a maintainer adds the "approved" label: checked again, added under templates/, index.json and the page pictures
+#   rebuilt and committed, then the issue is closed. Nobody else can approve (write access is checked too).
+# The issue text is passed to scripts/submission.mjs only through the event file, never into a shell command.
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: shared-templates-${{ github.event.issue.number }}
+
+jobs:
+  check:
+    if: (github.event.action == 'opened' || github.event.action == 'edited') && contains(github.event.issue.labels.*.name, 'template') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/submission.mjs check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  add:
+    if: github.event.action == 'labeled' && github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'template') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: shared-templates-add
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - id: add
+        run: node scripts/submission.mjs add
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit and push
+        if: steps.add.outputs.folder != ''
+        env:
+          FOLDER: ${{ steps.add.outputs.folder }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A index.json templates
+          git commit -m "Add templates/$FOLDER (shared in #$ISSUE)"
+          git push
+      - if: steps.add.outputs.folder != ''
+        run: node scripts/submission.mjs done
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FOLDER: ${{ steps.add.outputs.folder }}
