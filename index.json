@@ -4,10 +4,16 @@
  "templates": [
   {
    "id": "example-streamer-tv",
-   "name": "Example: streamer + TV",
+   "name": "Example: watch a streamer",
    "kind": "activity",
-   "description": "A small example: a streamer's media widget and Home button, TV volume on the keys, a lamp toggle. For testing the catalog.",
-   "made_with": "1.7.0-dev1",
+   "type": "entertainment",
+   "devices": [
+    "display",
+    "light",
+    "streamer"
+   ],
+   "description": "Example entertainment activity: turns on a TV and a streamer, a light and a Night Smart Control (volume down). Two pages: Main and Apps.",
+   "made_with": "test",
    "from_model": "ucr3",
    "created": "2026-11-29",
    "roles": [
@@ -21,27 +27,31 @@
      "kind": "media_player",
      "cat": "streamer",
      "driver": "rokudrv",
-     "uses": 3
+     "uses": 4
     },
     {
      "kind": "media_player",
      "cat": "display",
      "driver": "tvdrv",
-     "uses": 5
+     "uses": 6
     }
    ],
    "pages": [
     "Main",
     "Apps"
    ],
-   "items": 4,
+   "items": 6,
    "keys": 2,
-   "pictures": 1,
-   "smart": 0,
+   "pictures": 2,
+   "smart": 1,
    "triggers": 0,
    "file": "templates/example-streamer-tv/template.rsc-template.json",
    "preview": null,
-   "bytes": 4068
+   "bytes": 86477,
+   "page_pictures": [
+    "templates/example-streamer-tv/page-1.png",
+    "templates/example-streamer-tv/page-2.png"
+   ]
   }
  ]
 }
