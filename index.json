@@ -1,0 +1,47 @@
+{
+ "format": "remote-self-control.catalog",
+ "version": 1,
+ "templates": [
+  {
+   "id": "example-streamer-tv",
+   "name": "Example: streamer + TV",
+   "kind": "activity",
+   "description": "A small example: a streamer's media widget and Home button, TV volume on the keys, a lamp toggle. For testing the catalog.",
+   "made_with": "1.7.0-dev1",
+   "from_model": "ucr3",
+   "created": "2026-11-29",
+   "roles": [
+    {
+     "kind": "light",
+     "cat": "light",
+     "driver": "hass",
+     "uses": 1
+    },
+    {
+     "kind": "media_player",
+     "cat": "streamer",
+     "driver": "rokudrv",
+     "uses": 3
+    },
+    {
+     "kind": "media_player",
+     "cat": "display",
+     "driver": "tvdrv",
+     "uses": 5
+    }
+   ],
+   "pages": [
+    "Main",
+    "Apps"
+   ],
+   "items": 4,
+   "keys": 2,
+   "pictures": 1,
+   "smart": 0,
+   "triggers": 0,
+   "file": "templates/example-streamer-tv/template.rsc-template.json",
+   "preview": null,
+   "bytes": 4068
+  }
+ ]
+}

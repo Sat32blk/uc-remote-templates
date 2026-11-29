@@ -1,0 +1,44 @@
+name: Share a template
+description: Offer an activity, some pages or Smart Controls for the catalog
+title: "Template: "
+labels: ["template"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing! In the Page Editor use **Export…** with **"Include my device names" switched off**, then attach the `.rsc-template.json` file below (zip it if GitHub refuses the file type). Templates in this catalog are shared under **CC0**: anyone may use and change them.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: e.g. "Movie night with a receiver", "Apple TV remote page"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it's for
+      description: The devices it was made for (kinds and brands, no names or addresses), and anything special.
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Made on
+      options: ["Remote 3", "Remote Two"]
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Template file
+      description: Drag the .rsc-template.json (or a .zip of it) here. A screenshot of its pages is welcome too.
+    validations:
+      required: true
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Sharing
+      options:
+        - label: I made this template and agree to share it under CC0. It has no device names, addresses, tokens or PINs, and no pictures I may not share (e.g. app or channel logos).
+          required: true

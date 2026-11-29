@@ -1,0 +1,38 @@
+name: Catalog
+
+# Pull requests: every template is checked (format, size, nothing personal).
+# Pushes to main: checked, then index.json is rebuilt and committed when it changed.
+on:
+  pull_request:
+    paths: ["templates/**", "scripts/**"]
+  push:
+    branches: [main]
+    paths: ["templates/**", "scripts/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check templates
+        if: github.event_name == 'pull_request'
+        run: node scripts/catalog.mjs --check
+      - name: Check templates and build index.json
+        if: github.event_name != 'pull_request'
+        run: node scripts/catalog.mjs
+      - name: Commit index.json
+        if: github.event_name != 'pull_request'
+        run: |
+          if git diff --quiet -- index.json; then echo "index.json unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "Update index.json"
+          git push

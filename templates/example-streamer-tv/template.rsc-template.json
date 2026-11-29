@@ -1,0 +1,238 @@
+{
+ "format": "remote-self-control.template",
+ "version": 1,
+ "kind": "activity",
+ "name": "Example: streamer + TV",
+ "description": "A small example: a streamer's media widget and Home button, TV volume on the keys, a lamp toggle. For testing the catalog.",
+ "made_with": "1.7.0-dev1",
+ "from_model": "ucr3",
+ "created": "2026-11-29",
+ "roles": [
+  {
+   "id": "r1",
+   "kind": "light",
+   "class": null,
+   "cat": "light",
+   "driver": "hass",
+   "hint": null,
+   "uses": [
+    {
+     "cmd": "light.toggle"
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "kind": "media_player",
+   "class": null,
+   "cat": "streamer",
+   "driver": "rokudrv",
+   "hint": null,
+   "uses": [
+    {
+     "cmd": "media_player.home"
+    },
+    {
+     "cmd": "media_player.on"
+    },
+    {
+     "cmd": "media_player.off"
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "kind": "media_player",
+   "class": null,
+   "cat": "display",
+   "driver": "tvdrv",
+   "hint": null,
+   "uses": [
+    {
+     "cmd": "media_player.volume",
+     "params": {
+      "volume": 37
+     }
+    },
+    {
+     "cmd": "media_player.on"
+    },
+    {
+     "cmd": "media_player.select_source",
+     "params": {
+      "source": "HDMI 2"
+     }
+    },
+    {
+     "cmd": "media_player.off"
+    },
+    {
+     "cmd": "media_player.volume_up"
+    }
+   ]
+  }
+ ],
+ "activity": {
+  "name": "Watch Roku",
+  "icon": null,
+  "options": {
+   "sequences": {
+    "on": [
+     {
+      "type": "command",
+      "command": {
+       "entity_id": "@r3",
+       "cmd_id": "media_player.on"
+      }
+     },
+     {
+      "type": "delay",
+      "delay": 1500
+     },
+     {
+      "type": "command",
+      "command": {
+       "entity_id": "@r2",
+       "cmd_id": "media_player.on"
+      }
+     },
+     {
+      "type": "command",
+      "command": {
+       "entity_id": "@r3",
+       "cmd_id": "media_player.select_source",
+       "params": {
+        "source": "HDMI 2"
+       }
+      }
+     }
+    ],
+    "off": [
+     {
+      "type": "command",
+      "command": {
+       "entity_id": "@r2",
+       "cmd_id": "media_player.off"
+      }
+     },
+     {
+      "type": "command",
+      "command": {
+       "entity_id": "@r3",
+       "cmd_id": "media_player.off"
+      }
+     }
+    ]
+   },
+   "button_mapping": [
+    {
+     "button": "HOME",
+     "short_press": {
+      "entity_id": "@r2",
+      "cmd_id": "media_player.home"
+     }
+    },
+    {
+     "button": "VOLUME_UP",
+     "short_press": {
+      "entity_id": "@r3",
+      "cmd_id": "media_player.volume_up"
+     }
+    },
+    {
+     "button": "POWER"
+    }
+   ],
+   "touch_slider": null,
+   "prevent_sleep": false,
+   "ready_check": true,
+   "error_policy": "continue_transition"
+  }
+ },
+ "pages": [
+  {
+   "name": "Main",
+   "grid": {
+    "width": 4,
+    "height": 6
+   },
+   "items": [
+    {
+     "type": "media_player",
+     "media_player_id": "@r2",
+     "location": {
+      "x": 0,
+      "y": 0
+     },
+     "size": {
+      "width": 4,
+      "height": 2
+     }
+    },
+    {
+     "type": "text",
+     "text": "Home",
+     "location": {
+      "x": 0,
+      "y": 2
+     },
+     "size": {
+      "width": 2,
+      "height": 1
+     },
+     "command": {
+      "entity_id": "@r2",
+      "cmd_id": "media_player.home"
+     }
+    },
+    {
+     "type": "icon",
+     "icon": "uc:light",
+     "location": {
+      "x": 3,
+      "y": 5
+     },
+     "command": {
+      "entity_id": "@r1",
+      "cmd_id": "light.toggle"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Apps",
+   "grid": {
+    "width": 4,
+    "height": 6
+   },
+   "items": [
+    {
+     "type": "icon",
+     "icon": "custom:lv_frame_3.png",
+     "location": {
+      "x": 1,
+      "y": 0
+     },
+     "size": {
+      "width": 1,
+      "height": 1
+     },
+     "command": {
+      "entity_id": "@r3",
+      "cmd_id": "media_player.volume",
+      "params": {
+       "volume": 37
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "pictures": {
+  "custom:lv_frame_3.png": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAAQUlEQVR4nO3OMREAMAzEsAdRBAUWtuHVNQjSRT4DUM7odn15GgIEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEtAd6arTgCFf4CdQAAAAASUVORK5CYII="
+ },
+ "smart": {
+  "buttons": [],
+  "triggers": []
+ }
+}
