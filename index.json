@@ -54,6 +54,32 @@
     "templates/example-streamer-tv/page-1.png",
     "templates/example-streamer-tv/page-2.png"
    ]
+  },
+  {
+   "id": "samsungq",
+   "name": "SamsungQ",
+   "kind": "activity",
+   "type": "device",
+   "devices": [],
+   "description": "samsungTV upload test",
+   "made_for": "",
+   "notes": "",
+   "made_with": "1.7.0-dev2",
+   "from_model": "ucr3",
+   "created": "2026-11-29",
+   "roles": [],
+   "pages": [
+    ""
+   ],
+   "items": 54,
+   "keys": 0,
+   "pictures": 54,
+   "smart": 0,
+   "triggers": 0,
+   "file": "templates/samsungq/template.rsc-template.json",
+   "preview": null,
+   "bytes": 509988,
+   "page_pictures": []
   }
  ]
 }
