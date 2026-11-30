@@ -56,6 +56,32 @@
    ]
   },
   {
+   "id": "marantz",
+   "name": "Marantz",
+   "kind": "activity",
+   "type": "device",
+   "devices": [],
+   "description": "device marantz",
+   "made_for": "",
+   "notes": "",
+   "made_with": "1.7.0-dev2",
+   "from_model": "ucr3",
+   "created": "2026-11-29",
+   "roles": [],
+   "pages": [
+    ""
+   ],
+   "items": 54,
+   "keys": 0,
+   "pictures": 54,
+   "smart": 0,
+   "triggers": 0,
+   "file": "templates/marantz/template.rsc-template.json",
+   "preview": null,
+   "bytes": 534235,
+   "page_pictures": []
+  },
+  {
    "id": "samsungq",
    "name": "SamsungQ",
    "kind": "activity",
