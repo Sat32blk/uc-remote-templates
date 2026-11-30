@@ -62,8 +62,17 @@ const slug = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]
 
 const f = fields(issue.body);
 const got = mode === "done" ? { raw: "{}" } : await attachment(issue.body);
+// what the form says fills in what the file doesn't have (a file from Export… › Local has no description, for example)
+if (!got.err && mode !== "done") {
+  try {
+    const t = JSON.parse(got.raw), form = { description: f["What it's for"], made_for: f["Made for"], notes: f["Notes"] };
+    let changed = false;
+    for (const [k, v] of Object.entries(form)) if (!String(t[k] || "").trim() && v && v.length <= 1000) { t[k] = v; changed = true; }
+    if (changed) got.raw = JSON.stringify(t);
+  } catch { /* checkText says it isn't JSON */ }
+}
 const res = got.err ? { errs: [got.err], t: null } : checkText(got.raw);
-if (mode !== "done" && !res.errs.length && !(f["Sharing"] || "").includes("[X]")) res.errs.push("Tick the sharing box (CC0) in the form.");
+if (mode !== "done" && !res.errs.length && !/\[x\]/i.test(f["Sharing"] || "")) res.errs.push("Tick the sharing box (CC0) in the form.");
 
 if (mode === "check") {
   if (res.errs.length) {
